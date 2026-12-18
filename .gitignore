@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+
+# Never commit real customer documents. Only the synthetic samples belong here.
+/uploads/
