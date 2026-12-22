@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     max_text_chars: int = 12_000
 
     min_ocr_confidence: float = 0.80
+    # English text recogniser from models/: keeps the spaces between words, which
+    # RapidOCR's default recogniser leaves out. See models/README.md.
+    ocr_english_model: bool = True
 
 
 settings = Settings()

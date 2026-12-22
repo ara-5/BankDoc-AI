@@ -4,6 +4,7 @@ import io
 import threading
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import pypdfium2 as pdfium
@@ -91,11 +92,19 @@ def _check_pixels(pixels: float) -> None:
         raise UnreadableFile("The page is too large to process.")
 
 
+_MODELS = Path(__file__).resolve().parent.parent / "models"
+
+
 @lru_cache(maxsize=1)
 def _engine():
     from rapidocr_onnxruntime import RapidOCR  # loads the models, so only on first use
 
-    return RapidOCR()
+    if not settings.ocr_english_model:
+        return RapidOCR()
+    return RapidOCR(
+        rec_model_path=str(_MODELS / "en_PP-OCRv3_rec_infer.onnx"),
+        rec_keys_path=str(_MODELS / "en_dict.txt"),
+    )
 
 
 def _ocr_page(image: Image.Image) -> list[OcrLine]:

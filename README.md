@@ -8,7 +8,7 @@ file -> OCR -> classify -> extract -> check -> accepted | needs_review | unsuppo
 
 | Step | File | What it does |
 |---|---|---|
-| OCR | [app/ocr.py](app/ocr.py) | Reads PDF, PNG or JPEG with RapidOCR and rebuilds the rows and columns |
+| OCR | [app/ocr.py](app/ocr.py) | Reads PDF, PNG or JPEG with RapidOCR and PaddleOCR's English recogniser ([models/](models/README.md)), which keeps the spaces between words, and rebuilds the rows and columns |
 | Document AI | [app/extract.py](app/extract.py) | A local model (Ollama) names the document type, then fills in its fields |
 | Pydantic | [app/schemas.py](app/schemas.py) | Turns printed text into real amounts and dates, and rejects anything unclear |
 | Checks | [app/checks.py](app/checks.py) | Confirms that the sums add up and that every amount and name is on the page |
