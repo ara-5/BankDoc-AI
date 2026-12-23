@@ -2,6 +2,8 @@
 
 Send a scanned payslip or bank statement, get back validated JSON. Everything runs on your own machine: no document is sent to a cloud service.
 
+BankDoc AI is the document reader behind [AraSure](https://github.com/ara-5/banking-agent), a loan pre-screening agent that uses its output to check an application and then hands the decision to a loan officer.
+
 ```
 file -> OCR -> classify -> extract -> check -> accepted | needs_review | unsupported
 ```
